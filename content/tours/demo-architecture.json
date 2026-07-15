@@ -1,0 +1,82 @@
+{
+  "slug": "demo-architecture",
+  "title": "Demo — Architecture Walkthrough",
+  "client": "Internal Demo",
+  "sector": "architecture",
+  "description": "Three-scene proof of the 360° tour engine: walk from the lobby through the hallway into the master suite via in-scene hotspots.",
+  "mode": "360",
+  "branding": {
+    "logo": "branding/logo.svg",
+    "primaryColor": "#0ea5e9",
+    "backgroundColor": "#0b1220"
+  },
+  "autorotate": {
+    "enabled": true,
+    "idleDelaySeconds": 10,
+    "speedDegPerSec": 2
+  },
+  "startScene": "lobby",
+  "scenes": [
+    {
+      "id": "lobby",
+      "title": "Lobby",
+      "panorama": "panos/lobby.jpg",
+      "initialView": { "yaw": 0, "pitch": 0, "zoom": 50 },
+      "links": [
+        {
+          "target": "hallway",
+          "position": { "yaw": 0, "pitch": -5 },
+          "label": "To hallway"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "id": "lobby-reception",
+          "position": { "yaw": -60, "pitch": 5 },
+          "title": "Reception",
+          "body": "Double-height reception with natural stone feature wall and concierge desk."
+        }
+      ]
+    },
+    {
+      "id": "hallway",
+      "title": "Hallway",
+      "panorama": "panos/hallway.jpg",
+      "initialView": { "yaw": 0, "pitch": 0, "zoom": 50 },
+      "links": [
+        {
+          "target": "room",
+          "position": { "yaw": 0, "pitch": -5 },
+          "label": "To master suite"
+        },
+        {
+          "target": "lobby",
+          "position": { "yaw": 180, "pitch": -5 },
+          "label": "Back to lobby"
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "title": "Master Suite",
+      "panorama": "panos/room.jpg",
+      "initialView": { "yaw": 0, "pitch": 0, "zoom": 50 },
+      "links": [
+        {
+          "target": "hallway",
+          "position": { "yaw": 180, "pitch": -5 },
+          "label": "Back to hallway"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "id": "room-size",
+          "position": { "yaw": 60, "pitch": 10 },
+          "title": "Master suite — 24 m²",
+          "body": "Generous primary bedroom with walk-in wardrobe and en-suite bathroom.",
+          "cta": { "label": "Request floor plans", "href": "mailto:sales@example.com" }
+        }
+      ]
+    }
+  ]
+}
